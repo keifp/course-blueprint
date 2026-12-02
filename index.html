@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Course Blueprint: Teaching Online in the Health Professions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<style>
+:root{color-scheme:light dark;--brand:#002855;--brand2:#EAAA00;--bg:light-dark(#F7F7F7,#11161a);--paper:light-dark(#fff,#1a2127);--ink:light-dark(#16232e,#e4ecf2);--mute:light-dark(#536371,#9fb0bd);--line:light-dark(#c6d1da,#2d3943);--grid:light-dark(#dbe4ea,#202a32);--t:light-dark(#0062A3,#6db7ea);--tbg:light-dark(#e3f1f5,#12283a);--warn:light-dark(#9a4d00,#f5b870)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Helvetica Neue",Helvetica,Arial,sans-serif;overflow-x:clip}
+.wrap{max-width:1200px;margin:0 auto;padding:clamp(20px,4vw,48px) max(5vw,16px)}
+.code{font-family:Consolas,Menlo,monospace;font-size:13px}
+h1{font-size:clamp(26px,3.2vw,34px);line-height:1.2;margin:6px 0 10px;text-wrap:balance}
+h2{font-size:clamp(22px,2.8vw,28px);line-height:1.15;margin:0 0 8px;text-wrap:balance}
+h3{font-size:17px;margin:0 0 6px}
+p{margin:0 0 12px;max-width:70ch}
+.mute{color:var(--mute)}.small{font-size:14px}
+.sheet{background:var(--paper);border:1px solid var(--line);padding:clamp(18px,3vw,30px);margin-bottom:22px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:14px;color:var(--mute);margin-top:8px}
+.meta b{color:var(--ink);font-weight:600}
+.scroll{overflow-x:auto;border:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;min-width:720px;font-size:14px}
+th,td{border:1px solid var(--line);padding:8px;vertical-align:top;text-align:left}
+thead th{background:var(--bg);font-weight:600}
+thead th button,tbody th button{all:unset;cursor:pointer;display:block;min-height:36px}
+thead th button:focus-visible,tbody th button:focus-visible,.cell:focus-visible,.btn:focus-visible,summary:focus-visible{outline:3px solid #2563eb;outline-offset:2px}
+tbody th{background:var(--bg);font-weight:600;width:170px}
+.cell{display:block;width:100%;min-height:44px;text-align:left;font:inherit;color:inherit;background:transparent;border:0;cursor:pointer;padding:0}
+.chip{display:inline-block;font-size:12px;font-weight:600;padding:2px 6px;margin:2px 2px 0 0;border:1px solid var(--line)}
+.chip.S{background:var(--tbg);border-color:var(--t);color:var(--t)}
+.chip.F{background:transparent}
+td.on,th.on{background:var(--tbg)!important}
+td.dim{opacity:.35}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;margin:10px 0 0;color:var(--mute)}
+.detail{margin-top:14px;border-left:4px solid var(--t);padding:10px 14px;background:var(--bg);min-height:56px}
+.cov{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.cov span{font-size:13px;padding:4px 8px;border:1px solid var(--line);background:var(--paper)}
+.cov span.ok{border-color:var(--t);color:var(--t)}
+.mod{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:22px;align-items:start}
+.build{list-style:none;margin:0;padding:0;counter-reset:b}
+.build li{border:1px solid var(--line);margin-bottom:8px}
+.build button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;padding:12px;cursor:pointer;min-height:52px}
+.build button[aria-pressed=true]{background:var(--tbg)}
+.build .k{font-family:Consolas,Menlo,monospace;font-size:12px;color:var(--mute)}
+.build .ty{font-size:12px;color:var(--t);font-weight:600;white-space:nowrap}
+.prev{border:1px solid var(--line);background:var(--bg);position:sticky;top:12px}
+.pbar{background:var(--brand);color:#fff;padding:8px 14px;font-size:13px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.pbody{padding:16px 18px;background:var(--paper)}
+.pbody ul{padding-left:20px;margin:6px 0 10px}
+.spec{margin-top:12px;font-size:13px;border-top:1px dashed var(--line);padding-top:10px;color:var(--mute)}
+.spec b{color:var(--ink)}
+.q{border:1px solid var(--line);padding:10px;margin:8px 0}
+.q label{display:flex;gap:8px;align-items:flex-start;padding:6px 0;cursor:pointer;min-height:36px}
+.btn{font:600 15px/1 inherit;min-height:44px;padding:10px 16px;border:1px solid var(--brand);background:var(--brand);color:#fff;cursor:pointer}
+.fb{margin-top:8px;font-size:14px;padding:8px 10px;border-left:3px solid var(--t);background:var(--tbg)}
+.handoff{background:var(--paper);border:1px solid var(--line);padding:clamp(18px,3vw,30px);position:relative}
+.handoff dl{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr);gap:8px 18px;margin:12px 0 0}
+.handoff dt{font-weight:600}
+.handoff dd{margin:0}
+.flag{color:var(--warn);font-weight:600}
+footer{font-size:14px;color:var(--mute);margin-top:22px}
+footer a{color:inherit}
+[hidden]{display:none!important}
+@media(max-width:860px){.mod{grid-template-columns:minmax(0,1fr)}.prev{position:static}.handoff dl{grid-template-columns:minmax(0,1fr)}.handoff dt{margin-top:8px}}
+.band-top{background:var(--brand);color:#fff;border-bottom:4px solid var(--brand2)}
+.band-top .bi{max-width:1200px;margin:0 auto;padding:12px max(5vw,16px);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}
+.band-top b{font-size:17px;letter-spacing:.01em}.band-top span{font-size:14px;opacity:.85}
+h1,h2{color:light-dark(var(--brand),#cfe0f2)}
+.sheet{border-top:4px solid var(--brand2)}
+</style>
+</head>
+<body>
+<div class="band-top"><div class="bi"><b>West Virginia University</b><span>Health Sciences course design sample, prepared by Keith Pace</span></div></div>
+<div class="wrap">
+ <header class="sheet">
+  <span class="small mute">Course design document, draft 1 (Dec. 2026)</span>
+  <h1>Teaching Online in the Health Professions</h1>
+  <p>What I'd give a course builder before build starts: the outcome map, one module built out as the pattern for the rest, and my notes for the build.</p>
+  <div class="meta"><span><b>Audience</b> clinical faculty new to online teaching</span><span><b>Format</b> 8 weeks, asynchronous</span><span><b>LMS</b> any</span><span><b>Credit</b> 3</span></div>
+  <p class="small mute" style="margin-top:12px">Prepared by Keith Pace as a sample for the WVU Health Sciences instructional design team. The course is made up.</p>
+ </header>
+
+ <section class="sheet" aria-labelledby="hmap">
+  <h2 id="hmap">Outcome map</h2>
+  <p class="mute">Click an outcome to see where it's practiced and graded, or click a cell for details. Each outcome is graded at least once.</p>
+  <div class="scroll"><table id="map"><thead></thead><tbody></tbody></table></div>
+  <div class="legend"><span><span class="chip S">S</span> summative (graded)</span><span><span class="chip F">F</span> formative (practice/feedback)</span></div>
+  <div class="detail" id="detail" aria-live="polite">Nothing selected.</div>
+  <div class="cov" id="cov" aria-label="Coverage"></div>
+ </section>
+
+ <section class="sheet" aria-labelledby="hmod">
+  <h2 id="hmod">Module 3 (pattern module): Assessing clinical reasoning</h2>
+  <p class="mute">Click an item to see it the way a student would, with build settings underneath.</p>
+  <div class="mod">
+   <ol class="build" id="build"></ol>
+   <div class="prev" aria-live="polite"><div class="pbar"><span id="pt">Module 3</span><span id="pk" class="code"></span></div><div class="pbody" id="pb"></div></div>
+  </div>
+ </section>
+
+ <section class="handoff" aria-labelledby="hho">
+  <h2 id="hho">Notes for the builder</h2>
+  <dl>
+   <dt>Build order</dt><dd>Module 3 first (pattern module), then copy its structure for 1–2 and 4–8. Page, video, practice, discussion, assignment, wrap-up in every module.</dd>
+   <dt>Naming</dt><dd><span class="code">M03-P01 Overview</span>, <span class="code">M03-Q01 Practice quiz</span>, etc. Same codes as this blueprint so QA can check line by line.</dd>
+   <dt>Settings to match</dt><dd>Practice quizzes: unlimited attempts, feedback after each attempt, 0 points. Assignments: rubric attached before publish, Turnitin off for reflections.</dd>
+   <dt>Accessibility</dt><dd>Captions edited (not auto) on all video; tables with header rows; alt text written in the spec for every image; heading order checked per page.</dd>
+   <dt>Needs a decision</dt><dd><span class="flag">Open:</span> Faculty lead to confirm whether the Module 6 peer review is graded (spec assumes 20 pts). <span class="flag">Open:</span> Video for M03 to be recorded by the SME by week 2 of build; placeholder page until then.</dd>
+   <dt>QA before release</dt><dd>Walk every module as a student account on phone and laptop; check each graded item's rubric against the map above; confirm due dates follow the Sunday 11:59 PM pattern.</dd>
+  </dl>
+ </section>
+
+ <footer>Keith Pace, D.M.E. | keithpace@me.com | <a href="https://keithpace.com">keithpace.com</a></footer>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const O=[
+['O1','Explain how online learning differs for clinical learners'],
+['O2','Write measurable outcomes for a clinical course'],
+['O3','Design assessments that measure clinical reasoning'],
+['O4','Build an accessible, well-organised module in the LMS'],
+['O5','Facilitate discussion and give timely feedback online']];
+const M=['M1 Online learners','M2 Outcomes','M3 Assessment','M4 Building modules','M5 Accessibility','M6 Engagement','M7 Feedback','M8 Capstone'];
+// cell: [moduleIdx, outcomeIdx, type, name, detail]
+const C=[
+[0,0,'F','Learner-profile practice','Sort five learner scenarios by online-readiness need; instant feedback.'],
+[0,0,'S','Discussion: your learners','20 pts. Describe your clinical learners and one barrier online; reply to two peers.'],
+[1,1,'F','Outcome rewrite drill','Rewrite three vague outcomes; compare with model answers.'],
+[1,1,'S','Course outcomes draft','30 pts. Four measurable outcomes for your own course, rubric-scored.'],
+[2,2,'F','Practice quiz: item types','Match six clinical-reasoning goals to assessment types; unlimited attempts.'],
+[2,2,'S','Case-based assessment design','40 pts. Build one case item with a scoring guide tied to an outcome.'],
+[2,1,'F','Alignment check','Check your new case item against your Module 2 outcomes.'],
+[3,3,'F','Module build checklist','Self-check your draft module against the pattern.'],
+[3,3,'S','Build one module','40 pts. A complete module in the sandbox course, reviewed with the checklist rubric.'],
+[4,3,'S','Accessibility audit','25 pts. Run and fix an accessibility check on your Module 4 build.'],
+[5,4,'F','Discussion-prompt workshop','Rewrite a discussion prompt; get peer feedback.'],
+[5,4,'S','Peer review','20 pts. Review a peer\'s module against the checklist (grading to confirm).'],
+[6,4,'S','Feedback samples','25 pts. Write feedback on three sample submissions using the name-tie-next-step pattern.'],
+[7,0,'S','Capstone course plan','Includes O1–O5. 50 pts. Outcomes, map, one built module and a facilitation plan.'],
+[7,1,'S','Capstone course plan',''],[7,2,'S','Capstone course plan',''],[7,3,'S','Capstone course plan',''],[7,4,'S','Capstone course plan','']];
+let selO=-1;
+$('#map thead').innerHTML='<tr><th scope="col">Module</th>'+O.map((o,i)=>`<th scope="col" data-o="${i}"><button aria-pressed="false" data-o="${i}"><span class="code">${o[0]}</span><br>${o[1]}</button></th>`).join('')+'</tr>';
+$('#map tbody').innerHTML=M.map((m,mi)=>`<tr><th scope="row">${m}</th>`+O.map((o,oi)=>{const cs=C.filter(c=>c[0]===mi&&c[1]===oi);return `<td data-o="${oi}">${cs.length?`<button class="cell" data-m="${mi}" data-o="${oi}" aria-label="${m}, ${o[0]}: ${cs.map(c=>(c[2]==='S'?'summative ':'formative ')+c[3]).join('; ')}">${cs.map(c=>`<span class="chip ${c[2]}">${c[2]}</span>`).join('')}<div class="small">${cs.map(c=>c[3]).join('<br>')}</div></button>`:''}</td>`}).join('')+'</tr>').join('');
+const hilite=()=>{document.querySelectorAll('#map [data-o]').forEach(el=>{if(el.tagName==='BUTTON'&&el.closest('thead'))el.setAttribute('aria-pressed',+el.dataset.o===selO);if(el.tagName==='TD'||el.tagName==='TH'){el.classList.toggle('on',selO>=0&&+el.dataset.o===selO);el.classList.toggle('dim',el.tagName==='TD'&&selO>=0&&+el.dataset.o!==selO)}})};
+$('#map').addEventListener('click',e=>{const h=e.target.closest('thead button');if(h){const o=+h.dataset.o;selO=selO===o?-1:o;hilite();if(selO<0){$('#detail').textContent='Nothing selected.';return}const cs=C.filter(c=>c[1]===o);$('#detail').innerHTML=`<b>${O[o][0]} ${O[o][1]}</b><br>Practiced in ${cs.filter(c=>c[2]==='F').map(c=>M[c[0]].split(' ')[0]).join(', ')||'none'}; Graded in ${[...new Set(cs.filter(c=>c[2]==='S').map(c=>M[c[0]].split(' ')[0]))].join(', ')}`;return}
+ const b=e.target.closest('.cell');if(!b)return;const cs=C.filter(c=>c[0]===+b.dataset.m&&c[1]===+b.dataset.o);$('#detail').innerHTML=cs.map(c=>`<b>${M[c[0]]}, ${O[c[1]][0]}, ${c[2]==='S'?'Summative':'Formative'}: ${c[3]}</b><br>${c[4]||C.find(x=>x[0]===7&&x[4])[4]}`).join('<br><br>')});
+$('#cov').innerHTML=O.map((o,i)=>{const s=C.filter(c=>c[1]===i&&c[2]==='S').length,f=C.filter(c=>c[1]===i&&c[2]==='F').length;return `<span class="ok">${o[0]}: graded ${s}x, practiced ${f}x</span>`}).join('');
+const B=[
+['M03-P01','Overview page','Page',`<h3>Module 3 overview</h3><p>Multiple-choice questions can test recall, but clinical reasoning means weighing evidence under uncertainty. This week you'll design one assessment that makes that reasoning visible.</p><b>By the end of this module you can:</b><ul><li>Choose an assessment type that fits a clinical-reasoning outcome (O3)</li><li>Write a case-based item with a scoring guide (O3)</li><li>Check that item against your course outcomes (O2)</li></ul><p class="small mute">Estimated time: 4–5 hours; Due Sunday 11:59 PM</p>`,'Page; 1 heading level per section; objectives tagged to O2/O3; time estimate required'],
+['M03-V01','Video: three ways to assess reasoning','Video',`<h3>Three ways to assess reasoning (9 min)</h3><div style="aspect-ratio:16/9;background:var(--ink);display:grid;place-items:center;color:var(--paper);margin:8px 0" aria-hidden="true">▶</div><p class="small">Script-concordance items, key-feature cases and extended matching, each shown with one example from nursing and one from physical therapy.</p><p class="small"><u>Transcript (PDF)</u></p>`,'SME-recorded, ≤10 min; edited captions + transcript; chapter markers at each method'],
+['M03-Q01','Practice quiz: pick the item type','Quiz, 0 pts',`<h3>Practice: pick the item type</h3><div class="q"><p><b>1.</b> You want students to decide which two findings matter most in a post-op patient and what to do first. Best fit?</p><label><input type="radio" name="q1" value="a"> Extended matching</label><label><input type="radio" name="q1" value="b"> Key-feature case</label><label><input type="radio" name="q1" value="c"> True/false</label><button class="btn" id="qchk" style="margin-top:6px">Check</button><div id="qfb" aria-live="polite"></div></div>`,'Quiz; 6 items; unlimited attempts; feedback after each attempt; 0 points; O3 formative'],
+['M03-D01','Discussion: a reasoning moment','Discussion, 0 pts',`<h3>Discussion: a reasoning moment</h3><p>Describe one moment from your clinical teaching when a learner had the facts but drew the wrong conclusion. What would an assessment need to catch that?</p><p class="small mute">Post by Thursday, reply to two colleagues by Sunday. Ungraded; your instructor replies to every initial post within 48 hours.</p>`,'Discussion; ungraded; post-first on; instructor reply SLA 48 h; O5 modelling'],
+['M03-A01','Case-based assessment design','Assignment, 40 pts',`<h3>Assignment: design a case-based item</h3><p>Write one case item for your own course that measures clinical reasoning, with a scoring guide.</p><b>Submit</b><ul><li>The case (≤250 words) and question(s)</li><li>A scoring guide showing what a strong, adequate and weak answer includes</li><li>One sentence naming the course outcome it measures</li></ul><p class="small mute">Graded with the 4-row rubric: case realism, reasoning demand, scoring guide, alignment (10 pts each).</p>`,'Assignment, 40 pts; rubric attached before publish; file or text entry; O3 summative, O2 alignment row'],
+['M03-P02','Wrap-up and look ahead','Page',`<h3>Wrap-up</h3><p>You now have one assessment that measures reasoning, not recall. Next week you'll build it into a full module in the sandbox course.</p><p><b>Check yourself:</b> could a student pass your item by memorising? If yes, revisit your scoring guide before submitting.</p>`,'Page; reflection prompt; link forward to M04']];
+let cur=0;
+$('#build').innerHTML=B.map((b,i)=>`<li><button aria-pressed="${i===0}" data-i="${i}"><span class="k">${b[0]}</span><span>${b[1]}</span><span class="ty">${b[2]}</span></button></li>`).join('');
+const show=i=>{cur=i;const b=B[i];$('#pt').textContent='Module 3: '+b[1];$('#pk').textContent=b[0];$('#pb').innerHTML=b[3]+`<div class="spec"><b>Build spec:</b> ${b[4]}</div>`;document.querySelectorAll('#build button').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.i===i));
+ const q=$('#qchk');if(q)q.addEventListener('click',()=>{const v=(document.querySelector('input[name=q1]:checked')||{}).value;$('#qfb').innerHTML=!v?'<div class="fb">Pick an answer first.</div>':v==='b'?'<div class="fb"><b>Right.</b> Key-feature cases ask for the critical decisions in a specific patient, which is exactly this task.</div>':'<div class="fb"><b>Not quite.</b> '+(v==='a'?'Extended matching tests recognition across many cases; this asks for decisions in one.':'True/false can\'t capture which findings matter or what to do first.')+' Try again.</div>'})};
+$('#build').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)});
+show(0);
+}
+</script>
+</body>
+</html>
