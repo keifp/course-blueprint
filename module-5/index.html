@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Module 5 build: Accessibility in the clinical course</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<style>
+:root{color-scheme:light dark;--brand:#002855;--brand2:#EAAA00;--bg:light-dark(#F7F7F7,#11161a);--paper:light-dark(#fff,#1a2127);--ink:light-dark(#16232e,#e4ecf2);--mute:light-dark(#536371,#9fb0bd);--line:light-dark(#c6d1da,#2d3943);--grid:light-dark(#dbe4ea,#202a32);--t:light-dark(#0062A3,#6db7ea);--tbg:light-dark(#e3f1f5,#12283a);--warn:light-dark(#9a4d00,#f5b870)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Helvetica Neue",Helvetica,Arial,sans-serif;overflow-x:clip}
+.wrap{max-width:1200px;margin:0 auto;padding:clamp(20px,4vw,48px) max(5vw,16px)}
+.code{font-family:Consolas,Menlo,monospace;font-size:13px}
+h1{font-size:clamp(26px,3.2vw,34px);line-height:1.2;margin:6px 0 10px;text-wrap:balance}
+h2{font-size:clamp(22px,2.8vw,28px);line-height:1.15;margin:0 0 8px;text-wrap:balance}
+h3{font-size:17px;margin:0 0 6px}
+p{margin:0 0 12px;max-width:70ch}
+.mute{color:var(--mute)}.small{font-size:14px}
+.sheet{background:var(--paper);border:1px solid var(--line);padding:clamp(18px,3vw,30px);margin-bottom:22px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:14px;color:var(--mute);margin-top:8px}
+.meta b{color:var(--ink);font-weight:600}
+.scroll{overflow-x:auto;border:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;min-width:720px;font-size:14px}
+th,td{border:1px solid var(--line);padding:8px;vertical-align:top;text-align:left}
+thead th{background:var(--bg);font-weight:600}
+thead th button,tbody th button{all:unset;cursor:pointer;display:block;min-height:36px}
+thead th button:focus-visible,tbody th button:focus-visible,.cell:focus-visible,.btn:focus-visible,summary:focus-visible{outline:3px solid #2563eb;outline-offset:2px}
+tbody th{background:var(--bg);font-weight:600;width:170px}
+.cell{display:block;width:100%;min-height:44px;text-align:left;font:inherit;color:inherit;background:transparent;border:0;cursor:pointer;padding:0}
+.chip{display:inline-block;font-size:12px;font-weight:600;padding:2px 6px;margin:2px 2px 0 0;border:1px solid var(--line)}
+.chip.S{background:var(--tbg);border-color:var(--t);color:var(--t)}
+.chip.F{background:transparent}
+td.on,th.on{background:var(--tbg)!important}
+td.dim{opacity:.35}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;margin:10px 0 0;color:var(--mute)}
+.detail{margin-top:14px;border-left:4px solid var(--t);padding:10px 14px;background:var(--bg);min-height:56px}
+.cov{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.cov span{font-size:13px;padding:4px 8px;border:1px solid var(--line);background:var(--paper)}
+.cov span.ok{border-color:var(--t);color:var(--t)}
+.mod{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:22px;align-items:start}
+.build{list-style:none;margin:0;padding:0;counter-reset:b}
+.build li{border:1px solid var(--line);margin-bottom:8px}
+.build button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;padding:12px;cursor:pointer;min-height:52px}
+.build button[aria-pressed=true]{background:var(--tbg)}
+.build .k{font-family:Consolas,Menlo,monospace;font-size:12px;color:var(--mute)}
+.build .ty{font-size:12px;color:var(--t);font-weight:600;white-space:nowrap}
+.prev{border:1px solid var(--line);background:var(--bg);position:sticky;top:12px}
+.pbar{background:var(--brand);color:#fff;padding:8px 14px;font-size:13px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.pbody{padding:16px 18px;background:var(--paper)}
+.pbody ul{padding-left:20px;margin:6px 0 10px}
+.spec{margin-top:12px;font-size:13px;border-top:1px dashed var(--line);padding-top:10px;color:var(--mute)}
+.spec b{color:var(--ink)}
+.q{border:1px solid var(--line);padding:10px;margin:8px 0}
+.q label{display:flex;gap:8px;align-items:flex-start;padding:6px 0;cursor:pointer;min-height:36px}
+.btn{font:600 15px/1 inherit;min-height:44px;padding:10px 16px;border:1px solid var(--brand);background:var(--brand);color:#fff;cursor:pointer}
+.fb{margin-top:8px;font-size:14px;padding:8px 10px;border-left:3px solid var(--t);background:var(--tbg)}
+.handoff{background:var(--paper);border:1px solid var(--line);padding:clamp(18px,3vw,30px);position:relative}
+.handoff dl{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr);gap:8px 18px;margin:12px 0 0}
+.handoff dt{font-weight:600}
+.handoff dd{margin:0}
+.flag{color:var(--warn);font-weight:600}
+footer{font-size:14px;color:var(--mute);margin-top:22px}
+footer a{color:inherit}
+[hidden]{display:none!important}
+@media(max-width:860px){.mod{grid-template-columns:minmax(0,1fr)}.prev{position:static}.handoff dl{grid-template-columns:minmax(0,1fr)}.handoff dt{margin-top:8px}}
+.band-top{background:var(--brand);color:#fff;border-bottom:4px solid var(--brand2)}
+.band-top .bi{max-width:1200px;margin:0 auto;padding:12px max(5vw,16px);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}
+.band-top b{font-size:17px;letter-spacing:.01em}.band-top span{font-size:14px;opacity:.85}
+h1,h2{color:light-dark(var(--brand),#cfe0f2)}
+.sheet{border-top:4px solid var(--brand2)}
+</style>
+</head>
+<body>
+<div class="band-top"><div class="bi"><b>West Virginia University</b><span>Health Sciences course design sample, prepared by Keith Pace</span></div></div>
+<div class="wrap">
+ <header class="sheet">
+  <span class="small mute">Course design document, draft 2 (Dec. 2026)</span>
+  <h1>Teaching Online in the Health Professions</h1>
+  <p>Part two of the <a href="../">course blueprint</a>. Module 3 set the pattern; this is Module 5 built from it, the way a course builder would take the next module off the map. The outcome map is the same one, with outcome O4 highlighted, since Module 5 is where it's graded on accessibility.</p>
+  <div class="meta"><span><b>Audience</b> clinical faculty new to online teaching</span><span><b>Format</b> 8 weeks, asynchronous</span><span><b>LMS</b> any</span><span><b>Credit</b> 3</span></div>
+  <p class="small mute" style="margin-top:12px">Prepared by Keith Pace as a sample for the WVU Health Sciences instructional design team. The course is made up.</p>
+ </header>
+
+ <section class="sheet" aria-labelledby="hmap">
+  <h2 id="hmap">Outcome map</h2>
+  <p class="mute">Click an outcome to see where it's practiced and graded, or click a cell for details. Each outcome is graded at least once.</p>
+  <div class="scroll"><table id="map"><thead></thead><tbody></tbody></table></div>
+  <div class="legend"><span><span class="chip S">S</span> summative (graded)</span><span><span class="chip F">F</span> formative (practice/feedback)</span></div>
+  <div class="detail" id="detail" aria-live="polite">Nothing selected.</div>
+  <div class="cov" id="cov" aria-label="Coverage"></div>
+ </section>
+
+ <section class="sheet" aria-labelledby="hmod">
+  <h2 id="hmod">Module 5 (built from the pattern): Accessibility for clinical learners</h2>
+  <p class="mute">Click an item to see it the way a student would, with build settings underneath. Same six slots as Module 3, so QA can compare them line by line.</p>
+  <div class="mod">
+   <ol class="build" id="build"></ol>
+   <div class="prev" aria-live="polite"><div class="pbar"><span id="pt">Module 5</span><span id="pk" class="code"></span></div><div class="pbody" id="pb"></div></div>
+  </div>
+ </section>
+
+ <section class="handoff" aria-labelledby="hho">
+  <h2 id="hho">Notes for the builder: Module 5</h2>
+  <dl>
+   <dt>Copied from M03</dt><dd>Page structure, video slot, practice quiz settings, discussion settings and wrap-up pattern. Naming follows the same codes: <span class="code">M05-P01</span> to <span class="code">M05-P02</span>.</dd>
+   <dt>What's new here</dt><dd>The assignment works on the learner's own Module 4 build, so M05-A01 needs a "link to sandbox course" field and graders need view access to every sandbox.</dd>
+   <dt>Accessibility of this module</dt><dd>It has to pass its own audit: ECG image in M05-Q01 carries full alt text; the video has edited captions and a transcript; the before-and-after table template has header rows.</dd>
+   <dt>Needs a decision</dt><dd><span class="flag">Open:</span> Confirm a student partner for the M05-V01 screen-reader recording (Disability Services contact suggested). <span class="flag">Open:</span> Confirm graders can access student sandboxes, or switch to screenshots.</dd>
+   <dt>QA before release</dt><dd>Run the LMS checker on M05 itself; keyboard-only walk-through; check the M05-A01 rubric against the outcome map (M5/O4, 25 pts).</dd>
+  </dl>
+ </section>
+
+ <footer>Keith Pace, D.M.E. | keithpace@me.com | <a href="https://keithpace.com">keithpace.com</a> | <a href="../Keith-Pace-Resume.pdf">Résumé (PDF)</a></footer>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const O=[
+['O1','Explain how online learning differs for clinical learners'],
+['O2','Write measurable outcomes for a clinical course'],
+['O3','Design assessments that measure clinical reasoning'],
+['O4','Build an accessible, well-organised module in the LMS'],
+['O5','Facilitate discussion and give timely feedback online']];
+const M=['M1 Online learners','M2 Outcomes','M3 Assessment','M4 Building modules','M5 Accessibility','M6 Engagement','M7 Feedback','M8 Capstone'];
+// cell: [moduleIdx, outcomeIdx, type, name, detail]
+const C=[
+[0,0,'F','Learner-profile practice','Sort five learner scenarios by online-readiness need; instant feedback.'],
+[0,0,'S','Discussion: your learners','20 pts. Describe your clinical learners and one barrier online; reply to two peers.'],
+[1,1,'F','Outcome rewrite drill','Rewrite three vague outcomes; compare with model answers.'],
+[1,1,'S','Course outcomes draft','30 pts. Four measurable outcomes for your own course, rubric-scored.'],
+[2,2,'F','Practice quiz: item types','Match six clinical-reasoning goals to assessment types; unlimited attempts.'],
+[2,2,'S','Case-based assessment design','40 pts. Build one case item with a scoring guide tied to an outcome.'],
+[2,1,'F','Alignment check','Check your new case item against your Module 2 outcomes.'],
+[3,3,'F','Module build checklist','Self-check your draft module against the pattern.'],
+[3,3,'S','Build one module','40 pts. A complete module in the sandbox course, reviewed with the checklist rubric.'],
+[4,3,'S','Accessibility audit','25 pts. Run and fix an accessibility check on your Module 4 build.'],
+[5,4,'F','Discussion-prompt workshop','Rewrite a discussion prompt; get peer feedback.'],
+[5,4,'S','Peer review','20 pts. Review a peer\'s module against the checklist (grading to confirm).'],
+[6,4,'S','Feedback samples','25 pts. Write feedback on three sample submissions using the name-tie-next-step pattern.'],
+[7,0,'S','Capstone course plan','Includes O1–O5. 50 pts. Outcomes, map, one built module and a facilitation plan.'],
+[7,1,'S','Capstone course plan',''],[7,2,'S','Capstone course plan',''],[7,3,'S','Capstone course plan',''],[7,4,'S','Capstone course plan','']];
+let selO=-1;
+$('#map thead').innerHTML='<tr><th scope="col">Module</th>'+O.map((o,i)=>`<th scope="col" data-o="${i}"><button aria-pressed="false" data-o="${i}"><span class="code">${o[0]}</span><br>${o[1]}</button></th>`).join('')+'</tr>';
+$('#map tbody').innerHTML=M.map((m,mi)=>`<tr><th scope="row">${m}</th>`+O.map((o,oi)=>{const cs=C.filter(c=>c[0]===mi&&c[1]===oi);return `<td data-o="${oi}">${cs.length?`<button class="cell" data-m="${mi}" data-o="${oi}" aria-label="${m}, ${o[0]}: ${cs.map(c=>(c[2]==='S'?'summative ':'formative ')+c[3]).join('; ')}">${cs.map(c=>`<span class="chip ${c[2]}">${c[2]}</span>`).join('')}<div class="small">${cs.map(c=>c[3]).join('<br>')}</div></button>`:''}</td>`}).join('')+'</tr>').join('');
+const hilite=()=>{document.querySelectorAll('#map [data-o]').forEach(el=>{if(el.tagName==='BUTTON'&&el.closest('thead'))el.setAttribute('aria-pressed',+el.dataset.o===selO);if(el.tagName==='TD'||el.tagName==='TH'){el.classList.toggle('on',selO>=0&&+el.dataset.o===selO);el.classList.toggle('dim',el.tagName==='TD'&&selO>=0&&+el.dataset.o!==selO)}})};
+$('#map').addEventListener('click',e=>{const h=e.target.closest('thead button');if(h){const o=+h.dataset.o;selO=selO===o?-1:o;hilite();if(selO<0){$('#detail').textContent='Nothing selected.';return}const cs=C.filter(c=>c[1]===o);$('#detail').innerHTML=`<b>${O[o][0]} ${O[o][1]}</b><br>Practiced in ${cs.filter(c=>c[2]==='F').map(c=>M[c[0]].split(' ')[0]).join(', ')||'none'}; Graded in ${[...new Set(cs.filter(c=>c[2]==='S').map(c=>M[c[0]].split(' ')[0]))].join(', ')}`;return}
+ const b=e.target.closest('.cell');if(!b)return;const cs=C.filter(c=>c[0]===+b.dataset.m&&c[1]===+b.dataset.o);$('#detail').innerHTML=cs.map(c=>`<b>${M[c[0]]}, ${O[c[1]][0]}, ${c[2]==='S'?'Summative':'Formative'}: ${c[3]}</b><br>${c[4]||C.find(x=>x[0]===7&&x[4])[4]}`).join('<br><br>')});
+selO=3;setTimeout(()=>{hilite();$('#detail').innerHTML='<b>O4 Build an accessible, well-organised module in the LMS</b><br>Practiced in M4; Graded in M4, M5, M8. Module 5 below is where it\'s graded on accessibility.'},0);
+$('#cov').innerHTML=O.map((o,i)=>{const s=C.filter(c=>c[1]===i&&c[2]==='S').length,f=C.filter(c=>c[1]===i&&c[2]==='F').length;return `<span class="ok">${o[0]}: graded ${s}x, practiced ${f}x</span>`}).join('');
+const B=[
+['M05-P01','Overview page','Page',`<h3>Module 5 overview</h3><p>Your clinical learners include people using screen readers, captions, magnification and keyboard-only navigation, often on a phone between shifts. This week you'll audit the module you built in Module 4 and fix what blocks them.</p><b>By the end of this module you can:</b><ul><li>Find the six most common accessibility barriers in an LMS module (O4)</li><li>Fix headings, alt text, captions, tables, colour and link text in your own build (O4)</li><li>Write alt text for a clinical image that carries its teaching point (O4)</li></ul><p class="small mute">Estimated time: 4–5 hours; Due Sunday 11:59 PM</p>`,'Page; same heading pattern as M03-P01; objectives tagged to O4; time estimate required'],
+['M05-V01','Video: a screen reader walks your module','Video',`<h3>A screen reader walks your module (8 min)</h3><div style="aspect-ratio:16/9;background:var(--ink);display:grid;place-items:center;color:var(--paper);margin:8px 0" aria-hidden="true">▶</div><p class="small">A blind nursing student navigates a sample module with VoiceOver. You hear what happens at a heading-less page, an image with no alt text and a "click here" link.</p><p class="small"><u>Transcript (PDF)</u></p>`,'Recorded with a student partner (consent form on file); ≤10 min; edited captions + transcript; audio description not needed (narrated)'],
+['M05-Q01','Practice: write the alt text','Quiz, 0 pts',`<h3>Practice: write the alt text</h3><div class="q"><p><b>1.</b> A lesson shows an ECG strip to teach recognising atrial fibrillation. Which alt text carries the teaching point?</p><label><input type="radio" name="q1" value="a"> "ECG image"</label><label><input type="radio" name="q1" value="b"> "ECG strip showing an irregularly irregular rhythm with no distinct P waves, consistent with atrial fibrillation"</label><label><input type="radio" name="q1" value="c"> "Picture of a heart rhythm from the textbook, page 212"</label><button class="btn" id="qchk" style="margin-top:6px">Check</button><div id="qfb" aria-live="polite"></div></div>`,'Quiz; 5 items (alt text, link text, table headers, colour, heading order); unlimited attempts; feedback after each; 0 points; O4 formative'],
+['M05-D01','Discussion: who is missing?','Discussion, 0 pts',`<h3>Discussion: who is missing?</h3><p>Think of a learner in your program who struggled in an online course for a reason that wasn't the content. What in the course design got in their way, and what one change would have helped?</p><p class="small mute">Post by Thursday, reply to two colleagues by Sunday. Ungraded; your instructor replies to every initial post within 48 hours.</p>`,'Discussion; ungraded; post-first on; instructor reply SLA 48 h; same settings as M03-D01'],
+['M05-A01','Accessibility audit of your Module 4 build','Assignment, 25 pts',`<h3>Assignment: audit and fix your Module 4 build</h3><p>Run the LMS accessibility checker on your Module 4 build, then check the six barriers by hand. Fix what you find.</p><b>Submit</b><ul><li>A before-and-after table: barrier, where it was, what you changed</li><li>Alt text you wrote for at least two clinical images</li><li>One sentence on the barrier the automated checker missed</li></ul><p class="small mute">Graded with the 5-row rubric: coverage of the six barriers, quality of fixes, clinical alt text, checker limits, accuracy (5 pts each).</p>`,'Assignment, 25 pts; rubric attached before publish; text entry + link to sandbox course; O4 summative; matches map cell M5/O4'],
+['M05-P02','Wrap-up and look ahead','Page',`<h3>Wrap-up</h3><p>Your Module 4 build now works for more of your learners. Next week you'll make it engaging, too: discussion prompts and peer review.</p><p><b>Check yourself:</b> could you complete your own module with the keyboard alone? If not, fix that before you submit.</p>`,'Page; reflection prompt; link forward to M06']];
+let cur=0;
+$('#build').innerHTML=B.map((b,i)=>`<li><button aria-pressed="${i===0}" data-i="${i}"><span class="k">${b[0]}</span><span>${b[1]}</span><span class="ty">${b[2]}</span></button></li>`).join('');
+const show=i=>{cur=i;const b=B[i];$('#pt').textContent='Module 5: '+b[1];$('#pk').textContent=b[0];$('#pb').innerHTML=b[3]+`<div class="spec"><b>Build spec:</b> ${b[4]}</div>`;document.querySelectorAll('#build button').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.i===i));
+ const q=$('#qchk');if(q)q.addEventListener('click',()=>{const v=(document.querySelector('input[name=q1]:checked')||{}).value;$('#qfb').innerHTML=!v?'<div class="fb">Pick an answer first.</div>':v==='b'?'<div class="fb"><b>Right.</b> It describes what a sighted learner is meant to notice, so a screen-reader user gets the same teaching point.</div>':'<div class="fb"><b>Not quite.</b> '+(v==='a'?'It says what the image is, not what it teaches.':'The source belongs in a caption or citation; it doesn\'t describe the rhythm.')+' Try again.</div>'})};
+$('#build').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)});
+show(0);
+}
+</script>
+</body>
+</html>
